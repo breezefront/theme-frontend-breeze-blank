@@ -29,8 +29,11 @@
                 opacity: 1;
                 .lib-css(transform, @message__fixed__visible__transform);
                 pointer-events: all;
+                transition: none;
+                animation: .3s ease-in-out message-show;
                 & when not (@message__fixed__hide-delay = false) {
-                    animation: .3s ease-in-out @message__fixed__hide-delay forwards message-hide;
+                    animation: .3s ease-in-out message-show,
+                               .3s ease-in-out @message__fixed__hide-delay forwards message-hide;
                 }
             }
 
@@ -51,7 +54,9 @@
                                forwards
                                message-progress;
                 }
-                &:hover,
+                &.shown:hover {
+                    animation-play-state: running, paused;
+                }
                 &:hover .button-close::after {
                     animation-play-state: paused;
                 }
